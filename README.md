@@ -45,7 +45,7 @@ It allows students to take **timed quizzes** with automatic scoring while provid
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/amra2002/Smart-Quiz-WebApp.git
+git clone https://github.com/amara2002/Smart-Quiz-WebApp.git
 cd Smart-Quiz-WebApp
 
 
