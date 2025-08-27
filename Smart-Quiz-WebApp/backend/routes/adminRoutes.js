@@ -1,29 +1,30 @@
 import express from "express";
+import Student from "./models/Student.js";
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
-import Admin from "../models/Admin.js";
 
 const router = express.Router();
 
-// POST /api/admin/login
-router.post("/login", async (req, res) => {
-  const { username, password } = req.body;
-
+// Admin creates student
+router.post("/api/admin/create-student", async (req, res) => {
   try {
-    const admin = await Admin.findOne({ username });
-    if (!admin) return res.status(400).json({ message: "Invalid credentials" });
+    const { fullName, username, rollNumber, email } = req.body;
 
-    const isMatch = await bcrypt.compare(password, admin.password);
-    if (!isMatch) return res.status(400).json({ message: "Invalid credentials" });
+    // Default password = email
+    const hashedPassword = await bcrypt.hash(email, 10);
 
-    const token = jwt.sign({ id: admin._id }, process.env.JWT_SECRET, {
-      expiresIn: "1h"
+    const student = new Student({
+      fullName,
+      username,
+      rollNumber,
+      password: hashedPassword,
+      email
     });
 
-    res.json({ token });
+    await student.save();
+    res.json({ message: "Student created successfully", student });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: "Server error" });
+    res.status(400).json({ error: "Failed to create student", details: err.message });
   }
 });
 

@@ -1,23 +1,39 @@
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 export default function StartQuiz() {
+  const [quizOpen, setQuizOpen] = useState(false);
   const navigate = useNavigate();
 
-  const handleStart = () => {
-    navigate("/quiz");
-  };
+  useEffect(() => {
+    const checkQuiz = async () => {
+      try {
+        const res = await axios.get("http://localhost:5000/api/admin/quiz-status");
+        setQuizOpen(res.data.open);
+      } catch {
+        setQuizOpen(false);
+      }
+    };
+    checkQuiz();
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100">
-      <div className="bg-white shadow-lg rounded-lg p-8 w-full max-w-md text-center">
-        <h2 className="text-3xl font-bold mb-6 text-gray-800">Welcome to the Quiz</h2>
-        <p className="mb-6 text-gray-600">You will have a limited time to complete the quiz. Good luck!</p>
-        <button
-          onClick={handleStart}
-          className="bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded font-semibold transition-colors"
-        >
-          Start Quiz
-        </button>
+      <div className="bg-white shadow-md rounded p-8 w-full max-w-md text-center">
+        {quizOpen ? (
+          <>
+            <h2 className="text-2xl font-bold mb-6">Quiz is Open!</h2>
+            <button
+              onClick={() => navigate("/quiz")}
+              className="w-full py-3 bg-blue-600 text-white rounded hover:bg-blue-700"
+            >
+              Start Quiz
+            </button>
+          </>
+        ) : (
+          <h2 className="text-2xl font-bold text-red-600">Quiz is not open yet</h2>
+        )}
       </div>
     </div>
   );

@@ -1,30 +1,30 @@
 import express from "express";
 import Question from "../models/Question.js";
+import { quizOpen } from "./admin.js";
 
 const router = express.Router();
 
-// Get all questions
-router.get("/", async (req, res) => {
-  try {
-    const questions = await Question.find();
-    res.json(questions);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
+// Get questions (only if quiz is open)
+router.get("/", (req, res) => {
+  if (!quizOpen) return res.status(403).json({ error: "Quiz is not open" });
+
+  Question.find()
+    .then((questions) => res.json(questions))
+    .catch((err) => res.status(500).json({ error: err.message }));
 });
 
-// Add a question
+// Add question
 router.post("/", async (req, res) => {
   try {
-    const newQuestion = new Question(req.body);
-    await newQuestion.save();
-    res.json(newQuestion);
+    const question = new Question(req.body);
+    await question.save();
+    res.json(question);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-// Update a question
+// Update question
 router.put("/:id", async (req, res) => {
   try {
     const updated = await Question.findByIdAndUpdate(req.params.id, req.body, { new: true });
@@ -34,7 +34,7 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// Delete a question
+// Delete question
 router.delete("/:id", async (req, res) => {
   try {
     await Question.findByIdAndDelete(req.params.id);

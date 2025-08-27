@@ -1,10 +1,9 @@
-// backend/models/Question.js
 import mongoose from "mongoose";
 
-const questionSchema = new mongoose.Schema({
-  question: String,
-  options: [String],
-  answer: String
+const QuestionSchema = new mongoose.Schema({
+  question: { type: String, required: true },
+  options: { type: [String], required: true },
+  answer: { type: String, required: true },
 });
 
-export default mongoose.model("Question", questionSchema);
+export default mongoose.model("Question", QuestionSchema);

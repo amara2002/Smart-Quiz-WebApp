@@ -10,8 +10,9 @@ export default function SmartQuizApp() {
   const [timeLeft, setTimeLeft] = useState(300); // 5 minutes timer
   const navigate = useNavigate();
 
-  const username = localStorage.getItem("studentRollNumber");
+  const username = localStorage.getItem("studentRollNumber"); // must match rollNumber
 
+  // Fetch questions from backend
   useEffect(() => {
     const fetchQuestions = async () => {
       try {
@@ -24,6 +25,7 @@ export default function SmartQuizApp() {
     fetchQuestions();
   }, []);
 
+  // Timer
   useEffect(() => {
     if (timeLeft <= 0) {
       submitScore();
@@ -44,15 +46,18 @@ export default function SmartQuizApp() {
     }
   };
 
-  const submitScore = async () => {
-    try {
-      await axios.post("http://localhost:5000/api/score", { username, score });
-      alert(`Quiz complete! Your score: ${score}`);
-      navigate("/"); // Redirect after quiz
-    } catch (err) {
-      alert("Failed to submit score");
-    }
-  };
+const submitScore = async () => {
+  try {
+    const rollNumber = localStorage.getItem("studentRollNumber"); // must match rollNumber
+    await axios.post(`http://localhost:5000/api/students/${rollNumber}/score`, { score });
+    alert(`Quiz complete! Your score: ${score}`);
+    navigate("/"); // Redirect after quiz
+  } catch (err) {
+    console.error(err);
+    alert("Failed to submit score");
+  }
+};
+
 
   if (!questions.length) return <div className="text-center mt-20">Loading questions...</div>;
 

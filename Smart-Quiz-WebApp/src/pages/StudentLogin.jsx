@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export default function StudentLogin() {
   const [rollNumber, setRollNumber] = useState("");
@@ -11,13 +11,13 @@ export default function StudentLogin() {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("http://localhost:5000/api/login", {
-        username: rollNumber, // username is the roll number
+      const res = await axios.post("http://localhost:5000/api/student/login", {
+        rollNumber,
         password,
       });
       localStorage.setItem("studentToken", res.data.token);
       localStorage.setItem("studentRollNumber", rollNumber);
-      navigate("/start-quiz"); // Directly redirect to StartQuiz page
+      navigate("/start-quiz");
     } catch (err) {
       setError(err.response?.data?.error || "Login failed");
     }
@@ -39,7 +39,7 @@ export default function StudentLogin() {
           />
           <input
             type="password"
-            placeholder="Password"
+            placeholder="Password (default: your email)"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="p-3 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -52,11 +52,6 @@ export default function StudentLogin() {
             Login
           </button>
         </form>
-        <div className="mt-4 text-center">
-          <Link to="/student-register" className="text-blue-600 hover:underline">
-            Don't have an account? Register
-          </Link>
-        </div>
       </div>
     </div>
   );

@@ -1,21 +1,74 @@
-import Admin from "./models/Admin.js";
+import express from "express";
+import Student from "../models/Student.js";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+
+const router = express.Router();
+export let quizOpen = false;
+const JWT_SECRET = process.env.JWT_SECRET || "your_jwt_secret";
 
 // Admin login
-app.post("/api/admin/login", async (req, res) => {
+router.post("/login", async (req, res) => {
   const { username, password } = req.body;
-  const admin = await Admin.findOne({ username });
-  if (!admin) return res.status(400).json({ error: "Admin not found" });
-
-  const isMatch = await admin.comparePassword(password);
-  if (!isMatch) return res.status(400).json({ error: "Invalid password" });
-
-  const token = jwt.sign({ id: admin._id, username: admin.username, role: "admin" }, JWT_SECRET, { expiresIn: "1d" });
-  res.json({ token, username: admin.username });
+  if (username !== process.env.ADMIN_USER || password !== process.env.ADMIN_PASS) {
+    return res.status(400).json({ error: "Invalid credentials" });
+  }
+  const token = jwt.sign({ role: "admin" }, JWT_SECRET, { expiresIn: "1d" });
+  res.json({ message: "Login successful", token });
 });
 
-// Protected admin dashboard
-app.get("/api/admin/students", authMiddleware, async (req, res) => {
-  if (req.user.role !== "admin") return res.status(403).json({ error: "Forbidden" });
-  const students = await User.find().select("-password");
-  res.json(students);
+// Create student
+router.post("/create-student", async (req, res) => {
+  try {
+    const { fullName, rollNumber, email, username } = req.body;
+    const hashedPassword = await bcrypt.hash(email, 10);
+
+    const student = new Student({
+      fullName,
+      rollNumber,
+      username: username || rollNumber,
+      email,
+      password: hashedPassword,
+    });
+
+    await student.save();
+    res.json({ message: "Student created successfully", student });
+  } catch (err) {
+    res.status(400).json({ error: "Username or Roll Number already exists" });
+  }
 });
+
+// Get students
+router.get("/students", async (req, res) => {
+  try {
+    const students = await Student.find();
+    res.json(students);
+  } catch (err) {
+    res.status(500).json({ error: "Failed to fetch students" });
+  }
+});
+
+// Update student
+router.put("/students/:id", async (req, res) => {
+  try {
+    const { fullName, rollNumber, username, email } = req.body;
+    const updatedStudent = await Student.findByIdAndUpdate(
+      req.params.id,
+      { fullName, rollNumber, username, email },
+      { new: true }
+    );
+    res.json({ message: "Student updated successfully", student: updatedStudent });
+  } catch (err) {
+    res.status(500).json({ error: "Failed to update student", details: err.message });
+  }
+});
+
+// Quiz control
+router.get("/quiz-status", (req, res) => res.json({ open: quizOpen }));
+router.post("/toggle-quiz", (req, res) => {
+  const { open } = req.body;
+  quizOpen = open;
+  res.json({ open: quizOpen });
+});
+
+export default router;

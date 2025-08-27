@@ -1,11 +1,12 @@
-// backend/models/Student.js
 import mongoose from "mongoose";
 
-const studentSchema = new mongoose.Schema({
-  fullName: String,
+const StudentSchema = new mongoose.Schema({
+  fullName: { type: String, required: true },
+  rollNumber: { type: String, required: true, unique: true },
   username: { type: String, unique: true },
-  rollNumber: String,
-  password: String
+  email: { type: String, required: true },
+  password: { type: String, required: true },
+  score: { type: Number, default: 0 },
 });
 
-export default mongoose.model("Student", studentSchema);
+export default mongoose.model("Student", StudentSchema);

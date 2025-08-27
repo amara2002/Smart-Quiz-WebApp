@@ -1,45 +1,30 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 export default function AdminDashboard() {
-  const [students, setStudents] = useState([]);
-
-  useEffect(() => {
-    const fetchScores = async () => {
-      try {
-        const res = await axios.get("http://localhost:5000/api/scores");
-        setStudents(res.data);
-      } catch {
-        alert("Failed to load student scores");
-      }
-    };
-    fetchScores();
-  }, []);
+  const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
-      <h1 className="text-3xl font-bold mb-6 text-gray-800">Admin Dashboard</h1>
-      <div className="overflow-x-auto bg-white rounded shadow p-4">
-        <table className="min-w-full table-auto border-collapse">
-          <thead className="bg-gray-200">
-            <tr>
-              <th className="border px-4 py-2">Roll Number</th>
-              <th className="border px-4 py-2">Full Name</th>
-              <th className="border px-4 py-2">Score</th>
-              <th className="border px-4 py-2">Email</th>
-            </tr>
-          </thead>
-          <tbody>
-            {students.map((stu) => (
-              <tr key={stu._id} className="text-center">
-                <td className="border px-4 py-2">{stu.rollNumber}</td>
-                <td className="border px-4 py-2">{stu.fullName}</td>
-                <td className="border px-4 py-2">{stu.score}</td>
-                <td className="border px-4 py-2">{stu.email}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100 p-4">
+      <div className="bg-white shadow-md rounded p-8 w-full max-w-md text-center">
+        <h1 className="text-3xl font-bold mb-6">Admin Dashboard</h1>
+        <button
+          onClick={() => navigate("/admin/create-student")}
+          className="w-full bg-blue-600 text-white py-3 rounded mb-4 hover:bg-blue-700 transition"
+        >
+          Create Student
+        </button>
+        <button
+          onClick={() => navigate("/admin/students-list")}
+          className="w-full bg-green-600 text-white py-3 rounded mb-4 hover:bg-green-700 transition"
+        >
+          Students List
+        </button>
+        <button
+          onClick={() => navigate("/admin/quiz-control")}
+          className="w-full bg-red-600 text-white py-3 rounded hover:bg-red-700 transition"
+        >
+          Quiz Control
+        </button>
       </div>
     </div>
   );
