@@ -1,18 +1,51 @@
 # Smart Quiz App
 
-Smart Quiz App is a full-stack web application built with React, Node.js, Express, MongoDB, and Tailwind CSS.  
-Students can take timed quizzes with automatic scoring, while admins manage questions and view results through a secure dashboard.
+Smart Quiz App is a full-stack web application built with **React**, **Node.js**, **Express**, **MongoDB**, and **Tailwind CSS**.  
+It allows students to take **timed quizzes** with automatic scoring while providing an **admin dashboard** to manage questions and view results securely.
+
+---
 
 ## Features
-- Student registration and login
-- Admin login and dashboard
-- Timed quizzes with automatic scoring
-- Modern, responsive UI with Tailwind CSS
+
+- **Student Functionality**
+  - Registration and login (roll number as username)
+  - Timed quizzes with multiple-choice questions
+  - Automatic score recording
+  - View quiz results
+
+- **Admin Functionality**
+  - Password-protected login
+  - Add, update, and delete quiz questions
+  - View all student scores
+  - Control quiz availability
+
+- **UI / UX**
+  - Modern, responsive design with Tailwind CSS
+  - Navigation bar for easy routing
+  - Timer and automatic submission
+
+- **Optional Enhancements**
+  - Leaderboard
+  - Student profile page
+  - Randomized questions
+  - Email notifications
+
+---
+
+## Tech Stack
+
+- **Frontend:** React, Tailwind CSS, Axios, React Router  
+- **Backend:** Node.js, Express, MongoDB, Mongoose, JWT, bcryptjs  
+- **Other Tools:** VS Code, Postman (for testing APIs), Git/GitHub  
+
+---
 
 ## Installation
-1. Clone the repo
-2. Run `npm install` in both frontend and backend
-3. Start the app with `npm run dev` (frontend) and `node server.js` (backend)
 
-## License
-© 2025 Smart Quiz App. All rights reserved by Amara Fuad Nyei
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/amra2002/Smart-Quiz-WebApp.git
+cd Smart-Quiz-WebApp
+
+
